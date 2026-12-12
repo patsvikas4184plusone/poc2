@@ -1,0 +1,22 @@
+Prompt:
+close detail shot of one healthy broad green leaf attached to a small
+weathered brown branch, natural leaf shape and branching veins,
+olive-green foliage matching the mature gnarled tree in the forest reference,
+leaf surface catching gentle morning sunlight from the upper left,
+leaf and branch clearly visible with breathing room around their edges,
+layered woodland behind the leaf, nearby twisting branches and green foliage,
+more distant tall trunks receding into pale blue-green atmospheric haze,
+soft background depth without erasing the surrounding forest,
+stylized 3D educational animation, natural botanical forms,
+emerald green and warm gold palette, soft morning sunlight from upper left,
+cinematic depth, clear focal subject, uncluttered composition,
+detailed textures, painterly woodland atmosphere matching the reference
+
+Negative prompt:
+text, letters, captions, watermark, logo, people, faces on plants,
+buildings, fantasy plants, malformed branches, disconnected leaves,
+oversaturated colors, harsh lighting, blurry, low resolution,
+cluttered composition, needle leaf, glowing veins, insects,
+molecules printed on leaf, floating detached leaf, unrelated plant,
+plain studio background, missing surrounding forest,
+heavy background blur, changed lighting, neon colors

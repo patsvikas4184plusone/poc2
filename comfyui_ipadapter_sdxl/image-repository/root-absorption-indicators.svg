@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Root water absorption</title>
+  <desc id="description">Water droplets and blue arrows indicate water entering a plant's roots from the soil.</desc>
+  <defs>
+    <marker id="water-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#168bd2"/>
+    </marker>
+  </defs>
+  <rect width="640" height="400" rx="24" fill="#edf8fc"/>
+  <text x="320" y="52" text-anchor="middle" fill="#193b35" font-family="system-ui, sans-serif" font-size="25" font-weight="700">ROOT ABSORPTION</text>
+  <path d="M0 207Q160 195 320 208T640 204V400H0Z" fill="#8a6146"/>
+  <path d="M0 207Q160 195 320 208T640 204" fill="none" stroke="#67904e" stroke-width="9"/>
+  <path d="M320 204V128" stroke="#397b45" stroke-width="13" stroke-linecap="round"/>
+  <g fill="none" stroke="#81543c" stroke-width="8" stroke-linecap="round">
+    <path d="M320 207c-5 40-22 74-43 110"/>
+    <path d="M308 258c-35 16-66 21-103 18"/>
+    <path d="M291 294c-12 25-16 44-16 65"/>
+    <path d="M320 208c9 39 29 67 56 94"/>
+    <path d="M342 256c33 11 67 11 97 2"/>
+    <path d="M365 286c20 22 29 42 32 68"/>
+  </g>
+  <g fill="#168bd2">
+    <path d="M177 265c0 12-9 19-18 19s-18-7-18-19c0-10 18-30 18-30s18 20 18 30Z"/>
+    <path d="M493 276c0 11-8 17-16 17s-16-6-16-17c0-9 16-27 16-27s16 18 16 27Z"/>
+    <path d="M239 333c0 9-7 14-13 14s-13-5-13-14c0-7 13-22 13-22s13 15 13 22Z"/>
+  </g>
+  <g fill="none" stroke="#168bd2" stroke-width="5" stroke-linecap="round" marker-end="url(#water-arrow)">
+    <path d="M188 278c26 6 46 10 69 14"/>
+    <path d="M454 287c-26 4-43 8-61 16"/>
+    <path d="M240 335c20-5 33-10 47-20"/>
+  </g>
+  <rect x="174" y="100" width="292" height="44" rx="13" fill="#fffaf4"/>
+  <text x="320" y="128" text-anchor="middle" fill="#146fa8" font-family="system-ui, sans-serif" font-size="17" font-weight="650">Water enters roots from the soil</text>
+</svg>

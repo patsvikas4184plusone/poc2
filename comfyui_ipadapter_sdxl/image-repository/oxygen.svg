@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="title description">
+  <title id="title">Oxygen molecule</title>
+  <desc id="description">Two oxygen atoms joined by a double bond, forming O₂.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102039"/>
+      <stop offset="1" stop-color="#1b3653"/>
+    </linearGradient>
+    <radialGradient id="atom" cx="35%" cy="28%">
+      <stop offset="0" stop-color="#ffaaa0"/>
+      <stop offset="1" stop-color="#e34d5b"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#07101f" flood-opacity=".4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="400" rx="26" fill="url(#background)"/>
+  <text x="320" y="68" text-anchor="middle" fill="#f3f7fc"
+        font-family="system-ui, sans-serif" font-size="24" font-weight="650"
+        letter-spacing="2">OXYGEN</text>
+  <text x="320" y="98" text-anchor="middle" fill="#a9bdd5"
+        font-family="system-ui, sans-serif" font-size="16">A diatomic molecule</text>
+  <g stroke="#d7e3f1" stroke-width="8" stroke-linecap="round">
+    <line x1="266" y1="188" x2="374" y2="188"/>
+    <line x1="266" y1="212" x2="374" y2="212"/>
+  </g>
+  <g filter="url(#shadow)">
+    <circle cx="220" cy="200" r="72" fill="url(#atom)" stroke="#ffb0a7" stroke-width="2"/>
+    <circle cx="420" cy="200" r="72" fill="url(#atom)" stroke="#ffb0a7" stroke-width="2"/>
+  </g>
+  <g text-anchor="middle" dominant-baseline="central"
+     font-family="system-ui, sans-serif" font-size="48" font-weight="700" fill="#fff">
+    <text x="220" y="200">O</text>
+    <text x="420" y="200">O</text>
+  </g>
+  <text x="320" y="326" text-anchor="middle" fill="#f3f7fc"
+        font-family="system-ui, sans-serif" font-size="32" font-weight="600">O₂</text>
+  <text x="320" y="356" text-anchor="middle" fill="#a9bdd5"
+        font-family="system-ui, sans-serif" font-size="15">Two oxygen atoms · double bond</text>
+</svg>

@@ -1,0 +1,37 @@
+Prompt:
+wide landscape educational background, 16:9 composition,
+side-on educational soil dissection beneath a tree,
+clear horizontal ground surface across the frame,
+large exposed vertical soil cut face directly below the ground surface,
+the cut face fills the lower half of the image and clearly reveals the underground,
+distinct horizontal soil layers visible across the exposed cut face,
+tree above ground with trunk visibly continuing into the cutaway,
+broad connected main roots and fine rootlets embedded and visible across the soil face,
+natural water pathways visible within the exposed soil around the roots,
+clear contrast between roots, soil layers, and water pathways,
+green tree, grass, and foliage only above the ground surface,
+open character-placement space above ground,
+educational science illustration for children,
+match the painterly 3D educational look of image-prompt-repo/forest-1.png
+and image-prompt-repo/leaf.png, natural botanical forms,
+muted olive and emerald greens, warm earthy browns,
+soft morning light from upper left, rich atmospheric depth,
+cinematic storybook composition, detailed painterly textures,
+professional educational video background,
+no people, no characters, no text, no writing, no letters, no labels,
+no numbers, no symbols, no watermark
+
+Negative prompt:
+people, animals, characters, text, writing, lettering, letters, words,
+captions, labels, numbers, glyphs, typography, diagram marks, symbols,
+watermark, logo,
+multiple trees, forest scene, garden, river, disconnected roots,
+malformed roots, fantasy roots, blue roots, pipes, cluttered composition,
+dark or muddy colors, harsh lighting, blurry, low resolution,
+unbroken ground hiding roots, roots hidden underground, roots above the soil,
+soil cutaway missing, sparse roots, roots confined to the tree base,
+greenery underground, grass underground, leaves underground, plants underground,
+water pathways outside the soil, foreground water, large river, water covering roots,
+roots blending into soil, roots obscured by soil, indistinct root network,
+uncut ground, no exposed soil face, no soil profile, no visible soil layers,
+soil shown only as a flat surface, roots shown only on top of the ground

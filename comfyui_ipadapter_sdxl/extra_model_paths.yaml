@@ -1,0 +1,3 @@
+project_sdxl:
+  base_path: ../photomaker-sdxl-video/models
+  diffusers: .

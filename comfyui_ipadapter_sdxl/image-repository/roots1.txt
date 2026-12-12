@@ -1,0 +1,24 @@
+Prompt:
+educational tree root system,
+clean root structure,
+scientifically recognizable roots,
+cartoon educational asset,
+children learning material,
+high quality 3D educational illustration,
+clean cutout asset,
+transparent background,
+isolated object,
+single subject,
+centered composition,
+consistent educational asset library,
+professional educational content,
+no soil,
+no scene,
+no environment,
+no background
+
+Negative prompt:
+tree trunk, forest, grass, leaves, plants, garden, landscape, river,
+people, animals, text, watermark, multiple trees, background scene,
+soil, rocks, ferns, branches, detached root fragments, malformed roots,
+fantasy roots, blue roots, diagram labels, blurry, low resolution

@@ -1,0 +1,29 @@
+Prompt:
+educational soil cross section,
+clean brown soil layers,
+scientifically recognizable soil profile,
+cartoon educational asset,
+transparent background,
+isolated object,
+one subject only,
+high quality 3D educational illustration,
+children learning style,
+consistent educational design,
+layered soil structure,
+clear educational representation
+
+Negative prompt:
+plants,
+roots,
+grass,
+flowers,
+worms,
+rocks,
+trees,
+forest,
+nature scene,
+landscape,
+background environment,
+text,
+watermark,
+people

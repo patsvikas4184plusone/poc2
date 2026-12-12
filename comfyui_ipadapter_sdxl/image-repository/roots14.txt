@@ -1,0 +1,24 @@
+Prompt:
+wide landscape educational background, 16:9 composition,
+cutaway view of soil beneath a tree,
+tree roots extending naturally underground from the visible tree base,
+large connected roots branching through the soil,
+additional dense fine rootlets spreading deep and wide across the underground soil layers,
+scientifically recognizable branching roots and fine rootlets,
+clear visible soil layers in a clean educational cross-section,
+subtle water pathways moving through soil toward the roots,
+educational science illustration for children,
+stylized 3D educational animation, natural botanical forms,
+emerald green and warm gold palette, soft morning sunlight from upper left,
+cinematic depth, clear focal subject, uncluttered composition,
+landscape frame, detailed textures matching the forest and leaf references,
+uncluttered open space for character placement,
+professional commercial-quality educational video background,
+no characters
+
+Negative prompt:
+people, animals, characters, text, writing, lettering, letters, words,
+captions, labels, numbers, symbols, watermark, logo, multiple trees,
+forest scene, garden, river, disconnected or malformed roots, fantasy roots,
+blue roots, pipes, cluttered composition, dark colors, harsh lighting,
+blurry, low resolution, sparse roots, roots limited to the trunk base

@@ -1,0 +1,35 @@
+Prompt:
+closer medium-wide view of the mature tree in the supplied forest image,
+massive weathered brown trunk near center-right, thick twisting branches,
+broad irregular spreading crown with layered olive-green foliage,
+gnarled roots meeting the mossy forest floor,
+tree trunk and lower canopy larger in frame but not isolated,
+winding woodland path still visible along the left side,
+moss-covered rocks and ferns around the base,
+surrounding tall trees visible on both sides,
+layered distant forest in pale blue-green atmospheric haze,
+preserve the reference tree silhouette, branch arrangement and forest layout,
+gentle morning light filtering through the upper-left canopy,
+stylized 3D educational animation, natural botanical forms,
+emerald green and warm gold palette, soft morning sunlight from upper left,
+cinematic depth, clear focal subject, uncluttered composition,
+detailed textures, painterly woodland atmosphere matching the reference
+
+Negative prompt:
+text, letters, captions, watermark, logo, people, faces on plants,
+buildings, fantasy plants, malformed branches, disconnected leaves,
+oversaturated colors, harsh lighting, blurry, low resolution,
+cluttered composition, young sapling, thin straight trunk,
+small round symmetrical crown, different tree species, changed trunk shape,
+replaced branch structure, extra main trunks, isolated tree,
+text, letters, captions, watermark, logo, people, faces on plants,
+buildings, fantasy plants, malformed branches, disconnected leaves,
+oversaturated colors, harsh lighting, blurry, low resolution,
+cluttered composition, young sapling, thin straight trunk,
+small round symmetrical crown, different tree species, changed trunk shape,
+replaced branch structure, extra main trunks, isolated tree,
+plain background, empty clearing, missing surrounding forest,
+extreme close-up, trunk filling entire frame, cropped-away woodland path,
+heavy background blur, neon outline, magical glow
+extreme close-up, trunk filling entire frame, cropped-away woodland path,
+heavy background blur, neon outline, magical glow

@@ -1,0 +1,15 @@
+Prompt:
+medium view of the oak from the forest reference, gently forked brown
+trunk, rounded green crown, mossy rock beside its base,
+background forest softly out of focus, sunlit canopy as focal subject,
+stylized 3D educational animation, natural botanical forms,
+emerald green and warm gold palette, soft morning sunlight from upper left,
+cinematic depth, clear focal subject, uncluttered composition,
+landscape frame, detailed textures
+
+Negative prompt:
+text, letters, captions, watermark, logo, people, faces on plants,
+buildings, fantasy plants, malformed branches, disconnected leaves,
+oversaturated colors, harsh lighting, blurry, low resolution,
+cluttered composition, different tree species, changed trunk shape, extra trunks,
+neon outline, magical glow

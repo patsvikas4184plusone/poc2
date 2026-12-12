@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDXL Image Generator</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #233; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    textarea, input { box-sizing: border-box; width: 100%; padding: .6rem; font: inherit; }
+    textarea { min-height: 7rem; }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .row > label { flex: 1; min-width: 120px; }
+    button { margin: 1rem 0; padding: .7rem 1.2rem; font: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; margin-top: 1rem; }
+    #status { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>SDXL Image Generator</h1>
+  <p>Generate locally with ComfyUI. Images are saved in image-repository.</p>
+  <form id="form">
+    <label>Prompt<textarea name="prompt" required maxlength="4000"></textarea></label>
+    <label>Negative prompt<textarea name="negative_prompt" maxlength="4000"></textarea></label>
+    <label>Filename (optional, e.g. forest.png)<input name="filename" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,119}\.png"></label>
+    <div class="row">
+      <label>Width<input name="width" type="number" value="1024" min="512" max="1536" step="64" required></label>
+      <label>Height<input name="height" type="number" value="1024" min="512" max="1536" step="64" required></label>
+      <label>Steps<input name="steps" type="number" value="30" min="1" max="100" required></label>
+      <label>CFG<input name="cfg" type="number" value="7" min="1" max="20" step="0.1" required></label>
+    </div>
+    <button type="submit">Generate</button>
+  </form>
+  <p id="status" role="status"></p>
+  <img id="result" alt="Generated image" hidden>
+  <script>
+    const form = document.querySelector('#form'), status = document.querySelector('#status'), result = document.querySelector('#result');
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      for (const key of ['width', 'height', 'steps', 'cfg']) data[key] = Number(data[key]);
+      if (!data.filename) delete data.filename;
+      form.querySelector('button').disabled = true;
+      result.hidden = true;
+      status.textContent = 'Generating; this may take several minutes...';
+      try {
+        const response = await fetch('/api/generate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'Generation failed');
+        status.textContent = `Saved: ${body.path}\nSeed: ${body.seed}`;
+        result.src = body.image_url;
+        result.hidden = false;
+      } catch (error) {
+        status.textContent = `Error: ${error.message}`;
+      } finally {
+        form.querySelector('button').disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Flow direction arrows</title>
+  <desc id="description">Three blue arrows point upward to indicate movement from roots toward leaves.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#168bd2"/>
+    </marker>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="#edf8fc"/>
+  <text x="320" y="56" text-anchor="middle" fill="#193b35" font-family="system-ui, sans-serif" font-size="25" font-weight="700">FLOW DIRECTION</text>
+  <g fill="none" stroke="#168bd2" stroke-width="9" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M190 270V133"/>
+    <path d="M320 270V106"/>
+    <path d="M450 270V133"/>
+  </g>
+  <text x="320" y="320" text-anchor="middle" fill="#146fa8" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Upward movement: roots → leaves</text>
+</svg>
