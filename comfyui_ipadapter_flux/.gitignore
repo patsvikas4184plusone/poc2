@@ -1,0 +1,4 @@
+/ComfyUI/
+/.venv/
+__pycache__/
+*.pyc

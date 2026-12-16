@@ -1,0 +1,5 @@
+Prompt:
+A beautiful, peaceful park or garden with a stone path winding through lush greenery. Exactly five tall trees stand alongside the path, each fully visible from the top of its leafy crown to the bottom of its trunk. Give each tree friendly blue eyes and a gentle smile, naturally formed in its bark. Pink and blue flowers cover the ground, with a patch of grass on the left side of the path. Sunlight shines through the trees, casting a warm glow across the serene landscape.
+
+Negative prompt:
+Different tree design or setting, missing or extra trees, cropped focal tree, roots disconnected from trunk, tangled or unclear roots, exaggerated or frightening face, obscured root structure, changed colors or lighting, text, watermark.

@@ -1,0 +1,5 @@
+Prompt:
+A peaceful, beautiful garden with a winding stone path surrounded by lush grass, shrubs, and clusters of pink and blue flowers. Five friendly trees stand along the path, each shown fully from the top of its leafy crown to the bottom of its trunk, with the entire silhouette visible in the frame. Each tree has expressive eyes and a warm, smiling face on its trunk. Sunlight filters through their green leaves, casting a soft golden glow over the serene landscape. Whimsical storybook illustration, wide composition, vibrant natural colors.
+
+Negative prompt:
+ Cropped trees, partially visible trees, more than five trees, fewer than five trees, trees cut off by the frame, missing faces, missing eyes, frowning, scary faces, distorted features, dark or gloomy lighting, barren landscape, blurry, low quality, text, watermark, people, buildings.

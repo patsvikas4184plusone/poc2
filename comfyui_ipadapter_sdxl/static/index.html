@@ -18,9 +18,12 @@
 </head>
 <body>
   <h1>SDXL Image Generator</h1>
-  <p>Generate locally with ComfyUI. Images are saved in image-repository.</p>
+  <p>Generate locally with SDXL using a positive and optional negative prompt. Add a reference image to use IP-Adapter. Generated images and their prompts are saved in image-repository.</p>
+  <p><a href="/crop">Crop an image</a></p>
   <form id="form">
-    <label>Prompt<textarea name="prompt" required maxlength="4000"></textarea></label>
+    <label>Reference image for IP-Adapter (optional)<input name="reference_image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <button id="caption" type="button">Get prompt from image (Florence-2)</button>
+    <label>Positive prompt<textarea name="prompt" required maxlength="4000"></textarea></label>
     <label>Negative prompt<textarea name="negative_prompt" maxlength="4000"></textarea></label>
     <label>Filename (optional, e.g. forest.png)<input name="filename" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,119}\.png"></label>
     <div class="row">
@@ -29,22 +32,48 @@
       <label>Steps<input name="steps" type="number" value="30" min="1" max="100" required></label>
       <label>CFG<input name="cfg" type="number" value="7" min="1" max="20" step="0.1" required></label>
     </div>
-    <button type="submit">Generate</button>
+    <button id="generate" type="submit">Generate</button>
   </form>
   <p id="status" role="status"></p>
   <img id="result" alt="Generated image" hidden>
   <script>
     const form = document.querySelector('#form'), status = document.querySelector('#status'), result = document.querySelector('#result');
+    const caption = document.querySelector('#caption'), generate = document.querySelector('#generate');
+    caption.addEventListener('click', async () => {
+      const image = form.elements.reference_image.files[0];
+      if (!image) {
+        status.textContent = 'Select a reference image first.';
+        return;
+      }
+      const data = new FormData();
+      data.append('reference_image', image);
+      caption.disabled = generate.disabled = true;
+      form.elements.reference_image.disabled = form.elements.prompt.disabled = true;
+      status.textContent = 'Describing image with Florence-2; the first run may download the model...';
+      try {
+        const response = await fetch('/api/caption', {method: 'POST', body: data});
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'Captioning failed');
+        form.elements.prompt.value = body.prompt;
+        status.textContent = 'Prompt ready. Review and edit it before generating.';
+      } catch (error) {
+        status.textContent = `Error: ${error.message}`;
+      } finally {
+        caption.disabled = generate.disabled = false;
+        form.elements.reference_image.disabled = form.elements.prompt.disabled = false;
+      }
+    });
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      const data = Object.fromEntries(new FormData(form));
-      for (const key of ['width', 'height', 'steps', 'cfg']) data[key] = Number(data[key]);
-      if (!data.filename) delete data.filename;
-      form.querySelector('button').disabled = true;
+      const data = new FormData(form);
+      for (const key of ['width', 'height', 'steps', 'cfg']) data.set(key, form.elements[key].value);
+      if (!form.elements.filename.value) data.delete('filename');
+      if (!form.elements.reference_image.files.length) data.delete('reference_image');
+      caption.disabled = generate.disabled = true;
       result.hidden = true;
       status.textContent = 'Generating; this may take several minutes...';
       try {
-        const response = await fetch('/api/generate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+        const response = await fetch('/api/generate', {method: 'POST', body: data});
         const body = await response.json();
         if (!response.ok) throw new Error(body.error || 'Generation failed');
         status.textContent = `Saved: ${body.path}\nSeed: ${body.seed}`;
@@ -53,7 +82,7 @@
       } catch (error) {
         status.textContent = `Error: ${error.message}`;
       } finally {
-        form.querySelector('button').disabled = false;
+        caption.disabled = generate.disabled = false;
       }
     });
   </script>

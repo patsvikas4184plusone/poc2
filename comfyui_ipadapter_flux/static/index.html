@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLUX.1 Image Generator</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #233; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    textarea, input { box-sizing: border-box; width: 100%; padding: .6rem; font: inherit; }
+    textarea { min-height: 7rem; }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .row > label { flex: 1; min-width: 120px; }
+    button { margin: 1rem 0; padding: .7rem 1.2rem; font: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; margin-top: 1rem; }
+    #status { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>FLUX.1 Image Generator</h1>
+  <p>Generate locally with FLUX.1-dev using a positive and optional negative prompt. Add a reference image to use the Flux IP-Adapter. Generated images and their prompts are saved in image-repository.</p>
+  <p>CFG controls true classifier-free guidance; negative prompts have no effect when CFG is 1. Higher values use more memory and time. Flux guidance is fixed at 3.5.</p>
+  <p><a href="/crop">Crop an image</a></p>
+  <form id="form">
+    <label>Reference image for IP-Adapter (optional)<input name="reference_image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <button id="caption" type="button">Get prompt from image (Florence-2)</button>
+    <label>Positive prompt<textarea name="prompt" required maxlength="4000"></textarea></label>
+    <label>Negative prompt<textarea name="negative_prompt" maxlength="4000"></textarea></label>
+    <label>Filename (optional, e.g. forest.png)<input name="filename" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,119}\.png"></label>
+    <div class="row">
+      <label>Width<input name="width" type="number" value="1024" min="512" max="1536" step="64" required></label>
+      <label>Height<input name="height" type="number" value="1024" min="512" max="1536" step="64" required></label>
+      <label>Steps<input name="steps" type="number" value="30" min="1" max="100" required></label>
+      <label>CFG<input name="cfg" type="number" value="3.5" min="1" max="20" step="0.1" required></label>
+    </div>
+    <button id="generate" type="submit">Generate</button>
+  </form>
+  <p id="status" role="status"></p>
+  <img id="result" alt="Generated image" hidden>
+  <script>
+    const form = document.querySelector('#form'), status = document.querySelector('#status'), result = document.querySelector('#result');
+    const caption = document.querySelector('#caption'), generate = document.querySelector('#generate');
+    caption.addEventListener('click', async () => {
+      const image = form.elements.reference_image.files[0];
+      if (!image) {
+        status.textContent = 'Select a reference image first.';
+        return;
+      }
+      const data = new FormData();
+      data.append('reference_image', image);
+      caption.disabled = generate.disabled = true;
+      form.elements.reference_image.disabled = form.elements.prompt.disabled = true;
+      status.textContent = 'Describing image with Florence-2; the first run may download the model...';
+      try {
+        const response = await fetch('/api/caption', {method: 'POST', body: data});
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'Captioning failed');
+        form.elements.prompt.value = body.prompt;
+        status.textContent = 'Prompt ready. Review and edit it before generating.';
+      } catch (error) {
+        status.textContent = `Error: ${error.message}`;
+      } finally {
+        caption.disabled = generate.disabled = false;
+        form.elements.reference_image.disabled = form.elements.prompt.disabled = false;
+      }
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      for (const key of ['width', 'height', 'steps', 'cfg']) data.set(key, form.elements[key].value);
+      if (!form.elements.filename.value) data.delete('filename');
+      if (!form.elements.reference_image.files.length) data.delete('reference_image');
+      caption.disabled = generate.disabled = true;
+      result.hidden = true;
+      status.textContent = 'Generating; this may take several minutes...';
+      try {
+        const response = await fetch('/api/generate', {method: 'POST', body: data});
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || 'Generation failed');
+        status.textContent = `Saved: ${body.path}\nSeed: ${body.seed}`;
+        result.src = body.image_url;
+        result.hidden = false;
+      } catch (error) {
+        status.textContent = `Error: ${error.message}`;
+      } finally {
+        caption.disabled = generate.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

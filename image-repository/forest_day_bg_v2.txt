@@ -1,0 +1,8 @@
+Prompt:
+Use the reference image as the exact forest scene and visual continuity guide. Preserve the same camera angle, composition, tree positions, shapes, scale, background, and sunny daylight. Keep the forest natural and recognizable. Give every visible tree a small, friendly face formed subtly from its own bark, with two clearly visible small bright blue eyes. Make the faces consistent in style and proportion, gently expressive, and integrated into the trunks—not floating or human-like. Warm sunbeams through the canopy, soft natural shadows, detailed realistic bark, cinematic family-film look. Do not change the scene beyond adding the tree faces.
+
+Negative prompt:
+different forest, rearranged trees, changed camera angle, different composition, missing trees, extra trees, people, animals, buildings, text, gloomy lighting, night, storm, exaggerated faces, large eyes, glowing eyes, human faces, floating facial features, faces in leaves, multiple faces on one tree, uneven eye placement, distorted trunks, blurry, low detail, oversaturated colors
+
+Reference image: forest_day_bg_v1.png
+IP-Adapter weight: 0.8

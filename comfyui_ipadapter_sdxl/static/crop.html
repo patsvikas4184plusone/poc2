@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop an image</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #233; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input { box-sizing: border-box; width: 100%; padding: .6rem; font: inherit; }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .row > label { flex: 1; min-width: 100px; }
+    button { margin: 1rem 0; padding: .7rem 1.2rem; font: inherit; cursor: pointer; }
+    #workspace { position: relative; display: inline-block; max-width: 100%; touch-action: none; user-select: none; }
+    #source { display: block; max-width: 100%; max-height: 65vh; }
+    #selection { position: absolute; box-sizing: border-box; border: 2px solid white; outline: 1px solid black; background: rgba(255,255,255,.15); pointer-events: none; }
+    #result { display: block; max-width: 100%; margin-top: 1rem; }
+    [hidden] { display: none !important; }
+    #status { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <p><a href="/">Image generator</a></p>
+  <h1>Crop an image</h1>
+  <p>Choose a PNG, JPEG, or WebP image (up to 16 MB), then drag across it to select a crop. You can also adjust the coordinates below.</p>
+  <form id="form">
+    <label>Image<input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+    <div id="workspace" hidden>
+      <img id="source" alt="Image to crop">
+      <div id="selection" hidden></div>
+    </div>
+    <div class="row">
+      <label>Left (px)<input name="x" type="number" min="0" step="1" required></label>
+      <label>Top (px)<input name="y" type="number" min="0" step="1" required></label>
+      <label>Width (px)<input name="width" type="number" min="1" step="1" required></label>
+      <label>Height (px)<input name="height" type="number" min="1" step="1" required></label>
+    </div>
+    <label>Filename (optional, e.g. cropped.png)<input name="filename" pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,119}\.png"></label>
+    <button type="submit" disabled>Save crop</button>
+  </form>
+  <p id="status" role="status"></p>
+  <img id="result" alt="Saved cropped image" hidden>
+  <script>
+    const form = document.querySelector('#form'), file = document.querySelector('#image');
+    const workspace = document.querySelector('#workspace'), source = document.querySelector('#source');
+    const selection = document.querySelector('#selection'), status = document.querySelector('#status');
+    const result = document.querySelector('#result'), button = form.querySelector('button');
+    const fields = ['x', 'y', 'width', 'height'];
+    let url = null, start = null, loading = 0, saving = false;
+
+    function updateSelection() {
+      const values = fields.map(key => Number(form.elements[key].value));
+      const [x, y, width, height] = values;
+      const valid = fields.every(key => form.elements[key].value !== '' && form.elements[key].validity.valid) &&
+        width > 0 && height > 0 && x + width <= source.naturalWidth && y + height <= source.naturalHeight;
+      selection.hidden = !valid;
+      button.disabled = !valid || saving;
+      if (!valid) return;
+      Object.assign(selection.style, {
+        left: `${x / source.naturalWidth * 100}%`, top: `${y / source.naturalHeight * 100}%`,
+        width: `${width / source.naturalWidth * 100}%`, height: `${height / source.naturalHeight * 100}%`
+      });
+    }
+
+    file.addEventListener('change', () => {
+      const current = ++loading;
+      if (url) URL.revokeObjectURL(url);
+      url = null;
+      workspace.hidden = true;
+      selection.hidden = true;
+      button.disabled = true;
+      result.hidden = true;
+      status.textContent = '';
+      fields.forEach(key => { form.elements[key].value = ''; });
+      if (!file.files.length) return;
+      url = URL.createObjectURL(file.files[0]);
+      source.onload = () => {
+        if (current !== loading) return;
+        workspace.hidden = false;
+        form.elements.x.value = 0;
+        form.elements.y.value = 0;
+        form.elements.width.value = source.naturalWidth;
+        form.elements.height.value = source.naturalHeight;
+        updateSelection();
+      };
+      source.onerror = () => {
+        if (current === loading) status.textContent = 'Could not load this image.';
+      };
+      source.src = url;
+    });
+
+    function point(event) {
+      const rect = source.getBoundingClientRect();
+      return {
+        x: Math.round(Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * source.naturalWidth),
+        y: Math.round(Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) * source.naturalHeight)
+      };
+    }
+    workspace.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      start = point(event);
+      workspace.setPointerCapture(event.pointerId);
+    });
+    workspace.addEventListener('pointermove', event => {
+      if (!start) return;
+      const end = point(event);
+      form.elements.x.value = Math.min(start.x, end.x);
+      form.elements.y.value = Math.min(start.y, end.y);
+      form.elements.width.value = Math.abs(start.x - end.x);
+      form.elements.height.value = Math.abs(start.y - end.y);
+      updateSelection();
+    });
+    workspace.addEventListener('pointerup', () => { start = null; });
+    workspace.addEventListener('pointercancel', () => { start = null; });
+    fields.forEach(key => form.elements[key].addEventListener('input', updateSelection));
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      saving = true;
+      button.disabled = true;
+      result.hidden = true;
+      status.textContent = 'Saving...';
+      const current = loading;
+      try {
+        const response = await fetch('/api/crop', {method: 'POST', body: new FormData(form)});
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.error || `Save failed (HTTP ${response.status}).`);
+        status.textContent = `Saved: ${body.path}`;
+        if (current === loading) {
+          result.src = body.image_url;
+          result.hidden = false;
+        }
+      } catch (error) {
+        status.textContent = `Error: ${error.message}`;
+      } finally {
+        saving = false;
+        updateSelection();
+      }
+    });
+  </script>
+</body>
+</html>

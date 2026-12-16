@@ -1,0 +1,11 @@
+Prompt:
+Use the reference image as the forest scene and visual continuity guide. Preserve the same camera angle, composition, tree positions, shapes, scale, background, and sunny daylight. Keep the forest natural and recognizable.
+Give every visible tree a small, friendly face formed subtly from its own bark, with two clearly visible small bright blue eyes. Make the faces consistent in style and proportion, gently expressive, and integrated into the trunks—not floating or human-like.
+Extend the view below ground to reveal a natural soil cross-section. Show each tree’s roots connected to the base of its trunk, branching outward and downward through layered brown soil. Keep the roots clear and anatomically plausible, with a continuous ground surface separating the forest above from the soil below.
+Warm sunbeams through the canopy, soft natural shadows, detailed realistic bark, cinematic family-film look. Do not change the original scene beyond adding the tree faces and revealing the underground cross-section.
+
+Negative prompt:
+Different forest, rearranged trees, changed camera angle, missing or extra trees, altered background, gloomy lighting, night, people, animals, buildings, text, watermark, exaggerated or frightening faces, large or glowing eyes, human faces, floating facial features, faces in leaves, multiple faces on one tree, uneven eyes, disconnected or floating roots, roots growing from branches, tangled or unclear roots, roots above ground, missing soil layers, exposed empty space beneath the ground, distorted trunks, blurry, low detail, oversaturated colors.
+
+Reference image: forest_day_bg_v1_video1.png
+IP-Adapter weight: 0.8

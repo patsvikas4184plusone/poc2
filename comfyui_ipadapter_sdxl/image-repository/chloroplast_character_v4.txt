@@ -1,5 +1,0 @@
-Prompt:
-Educational biology illustration of a single chloroplast, shown large in a three-quarter cutaway view. An oval green organelle with a smooth double membrane surrounds a pale-green interior. Inside, clearly visible stacks of flattened, coin-shaped thylakoid discs are connected by thin membrane sheets, suspended in the stroma. Warm sunlight enters from the upper left; simple glowing particles approach the chloroplast, while small pale-blue bubbles move outward to suggest oxygen release. Clean, biologically grounded shapes, bright colors, polished 3D educational animation style, soft lighting, uncluttered pale background, clear separation between structures, wide landscape composition, space around the organelle for labels to be added later. No face, no characters, no text, no watermark.
-
-Negative prompt:
-face, eyes, mouth, character, mascot, text, letters, labels, watermark, logo, plants surrounding organelle, random internal shapes, cluttered background, dark lighting, blurry, low detail

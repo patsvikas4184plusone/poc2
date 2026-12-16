@@ -1,0 +1,6 @@
+.venv/
+model/
+trainer/
+datasets/
+runs/
+__pycache__/
